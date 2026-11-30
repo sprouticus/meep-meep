@@ -108,6 +108,53 @@
     .safe-top{ padding-top:52px; }
   }
 
+  /* ---------- Header: large "Today" title (2026-11-25 redesign) ---------- */
+  .today-title{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:800;
+    font-size:34px;
+    letter-spacing:-0.8px;
+    line-height:1;
+    color:var(--brown-900);
+  }
+  .header .date-label{ font-size:13px; }
+  .header .date-label .date-icon{ width:16px; height:16px; }
+
+  /* ---------- My Train rail: pixel train at its scheduled position ---------- */
+  .my-rail{
+    position:relative;
+    height:14px;
+    margin:0 4px;
+  }
+  .my-rail .line{
+    position:absolute; left:0; right:0; bottom:6px;
+    height:2px; background:var(--line);
+  }
+  .my-rail .pt{
+    position:absolute; bottom:7px;
+    width:5px; height:5px; border-radius:50%;
+    background:var(--tan-500);
+    transform:translate(-50%, 50%);
+  }
+  .my-rail .pt.from, .my-rail .pt.to{ width:7px; height:7px; background:var(--blue); }
+  .my-rail .pt.to{ background:var(--red); }
+  .my-rail .train{
+    position:absolute; bottom:1px;
+    width:30px; height:12px;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+    transform:translateX(-50%);
+    z-index:2;
+  }
+  .my-rail-label{
+    margin:4px 4px 0;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:0.3px;
+    color:var(--ink-soft);
+  }
+
   /* ---------- Header ---------- */
   .header{
     padding-left:20px;
@@ -118,42 +165,6 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-  }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:9px;
-  }
-  .brand-mark{
-    width:38px;height:38px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--red);
-    border-radius:11px;
-    box-shadow: var(--shadow-card);
-    flex-shrink:0;
-    overflow:hidden;
-  }
-  .brand-mark img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .brand-name{
-    font-family:'Inter',system-ui,sans-serif;
-    font-weight:700;
-    font-size:20px;
-    letter-spacing:0.2px;
-    color:var(--brown-900);
-    line-height:1;
-  }
-  .brand-sub{
-    font-size:10.5px;
-    font-weight:600;
-    letter-spacing:1.1px;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin-top:3px;
   }
   .date-label{
     display:flex;
@@ -805,13 +816,7 @@
   <div class="screen">
     <div class="header safe-top">
       <div class="header-row">
-        <div class="brand">
-          <div class="brand-mark"><img src="data:image/png;base64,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" alt="Meep Meep roadrunner icon"></div>
-          <div>
-            <div class="brand-name">Meep Meep</div>
-            <div class="brand-sub">NM Rail Runner</div>
-          </div>
-        </div>
+        <h1 class="today-title">Today</h1>
         <div class="date-label">
           <svg class="date-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <span id="datePill">Wed, Jul 1</span>
@@ -908,7 +913,9 @@
   ];
 
   // Real NM Rail Runner schedule, from Rio Metro's official GTFS feed
-  // feed_version 20260727 · valid 2026-07-15 through 2027-04-30
+  // feed_version 20261023 · valid 2026-08-17 through 2027-05-31; services from 2026-11-01 on.
+  // Same data as the native app (src/data/schedule.ts in Grow-Seedling/meep-meep-app).
+  // Trains 705, 709 and 715 use the printed timetable where it is earlier than the feed.
   // [trainNo, service, direction, isExpress, [[stationIdx, minutesAfterMidnight], ...]]
   var TRIPS = [
     ["702","sa","N",0,[[0,444],[1,454],[2,465],[3,473],[4,484],[5,493],[6,499],[7,504],[8,512],[9,516],[10,534],[11,555],[12,566],[13,574],[14,579]]],
@@ -919,28 +926,28 @@
     ["712","sa","N",0,[[0,1183],[1,1193],[2,1204],[3,1212],[4,1223],[5,1232],[6,1238],[7,1243],[8,1251],[9,1255],[10,1273],[11,1294],[12,1305],[13,1313],[14,1318]]],
     ["714","sa","N",0,[[0,1360],[1,1370],[2,1382],[3,1388],[4,1396]]],
     ["703","sa","S",0,[[4,501],[3,511],[2,519],[1,530],[0,540]]],
-    ["705","sa","S",0,[[14,600],[13,605],[12,613],[11,622],[10,640],[9,662],[8,665],[7,674],[6,679],[5,685],[4,695],[3,705],[2,713],[1,724],[0,734]]],
+    ["705","sa","S",0,[[14,600],[13,605],[12,613],[11,622],[10,640],[9,658],[8,661],[7,670],[6,675],[5,681],[4,691],[3,701],[2,709],[1,720],[0,730]]],
     ["707","sa","S",0,[[14,777],[13,783],[12,791],[11,801],[10,820],[9,844],[8,848],[7,857],[6,863],[5,868],[4,878]]],
-    ["709","sa","S",0,[[14,905],[13,910],[12,918],[11,927],[10,945],[9,963],[8,966],[7,975],[6,980],[5,986],[4,999],[3,1010],[2,1018],[1,1030],[0,1040]]],
+    ["709","sa","S",0,[[14,905],[13,910],[12,918],[11,927],[10,945],[9,963],[8,966],[7,975],[6,980],[5,986],[4,999],[3,1010],[2,1018],[1,1029],[0,1039]]],
     ["713","sa","S",0,[[14,1083],[13,1089],[12,1097],[11,1107],[10,1126],[9,1150],[8,1154],[7,1163],[6,1168],[5,1174],[4,1184]]],
     ["711","sa","S",0,[[4,1131],[3,1141],[2,1149],[1,1160],[0,1170]]],
-    ["715","sa","S",0,[[14,1210],[13,1215],[12,1223],[11,1232],[10,1250],[9,1273],[8,1276],[7,1285],[6,1290],[5,1296],[4,1306],[3,1316],[2,1324],[1,1335],[0,1345]]],
+    ["715","sa","S",0,[[14,1210],[13,1215],[12,1223],[11,1232],[10,1250],[9,1268],[8,1271],[7,1280],[6,1285],[5,1291],[4,1301],[3,1311],[2,1319],[1,1330],[0,1340]]],
     ["717","sa","S",0,[[14,1334],[13,1339],[12,1347],[11,1356],[10,1374],[9,1393],[8,1396],[7,1405],[6,1410],[5,1416],[4,1425]]],
     ["702","su","N",0,[[0,444],[1,454],[2,465],[3,473],[4,484],[5,493],[6,499],[7,504],[8,512],[9,516],[10,534],[11,555],[12,566],[13,574],[14,579]]],
     ["706","su","N",0,[[0,750],[1,760],[2,771],[3,779],[4,794],[5,803],[6,809],[7,814],[8,822],[9,826],[10,844],[11,865],[12,876],[13,884],[14,889]]],
     ["708","su","N",0,[[4,911],[5,920],[6,926],[7,931],[8,940],[9,945],[10,970],[11,991],[12,1002],[13,1010],[14,1016]]],
     ["710","su","N",0,[[0,1060],[1,1070],[2,1081],[3,1089],[4,1100],[5,1109],[6,1115],[7,1120],[8,1128],[9,1132],[10,1150],[11,1171],[12,1182],[13,1190],[14,1195]]],
     ["701","su","S",0,[[4,390],[3,400],[2,408],[1,419],[0,429]]],
-    ["705","su","S",0,[[14,600],[13,605],[12,613],[11,622],[10,640],[9,662],[8,665],[7,674],[6,679],[5,685],[4,695],[3,705],[2,713],[1,724],[0,734]]],
-    ["709","su","S",0,[[14,905],[13,910],[12,918],[11,927],[10,945],[9,963],[8,966],[7,975],[6,980],[5,986],[4,999],[3,1010],[2,1018],[1,1030],[0,1040]]],
+    ["705","su","S",0,[[14,600],[13,605],[12,613],[11,622],[10,640],[9,658],[8,661],[7,670],[6,675],[5,681],[4,691],[3,701],[2,709],[1,720],[0,730]]],
+    ["709","su","S",0,[[14,905],[13,910],[12,918],[11,927],[10,945],[9,963],[8,966],[7,975],[6,980],[5,986],[4,999],[3,1010],[2,1018],[1,1029],[0,1039]]],
     ["713","su","S",0,[[14,1083],[13,1089],[12,1097],[11,1107],[10,1126],[9,1150],[8,1154],[7,1163],[6,1168],[5,1174],[4,1184]]],
     ["719","su","S",0,[[14,1210],[13,1215],[12,1223],[11,1232],[10,1250],[9,1268],[8,1271],[7,1280],[6,1285],[5,1291],[4,1301]]],
-    ["525","tf","S",0,[[14,1325],[13,1330],[12,1337],[11,1349],[10,1367],[9,1386],[8,1390],[7,1399],[6,1404],[5,1409],[4,1417]]],
+    ["100 Express","wk","N",1,[[4,234],[5,245],[6,251],[9,262],[11,301],[13,319],[14,324]]],
     ["502","wk","N",0,[[4,272],[5,281],[6,287],[7,292],[8,301],[9,305],[10,325],[11,348],[12,363],[13,373],[14,378]]],
     ["504","wk","N",0,[[4,302],[5,311],[6,317],[7,322],[8,331],[9,335],[10,355],[11,378],[12,388],[13,398],[14,403]]],
     ["102 Express","wk","N",1,[[0,336],[1,346],[2,359],[3,367],[4,379],[5,388],[6,394],[9,406],[10,425],[11,445],[13,463],[14,468]]],
     ["506","wk","N",0,[[0,395],[1,406],[2,419],[3,426],[4,439],[5,449],[6,456],[7,462],[8,472],[9,476],[10,498],[11,519],[12,529],[13,536],[14,541]]],
-    ["508","wk","N",0,[[0,484],[1,495],[2,507],[3,515],[4,523]]],
+    ["508","wk","N",0,[[0,484],[1,495],[2,507],[3,515],[4,525],[5,534],[6,540],[7,545],[8,554],[9,558],[10,578],[11,599],[12,609],[13,623],[14,629]]],
     ["510","wk","N",0,[[4,575],[5,584],[6,590],[7,595],[8,603],[9,608],[10,628],[11,651],[12,661],[13,671],[14,676]]],
     ["512","wk","N",0,[[0,585],[1,596],[2,608],[3,616],[4,624]]],
     ["514","wk","N",0,[[4,744],[5,753],[6,759],[7,764],[8,773],[9,778],[10,798],[11,823],[12,834],[13,843],[14,848]]],
@@ -962,14 +969,15 @@
     ["101 Express","wk","S",1,[[14,1024],[13,1029],[11,1046],[9,1082],[6,1096],[5,1101],[4,1112]]],
     ["519","wk","S",0,[[14,1050],[13,1055],[12,1062],[11,1074],[10,1092],[9,1111],[8,1115],[7,1124],[6,1129],[5,1134],[4,1143],[3,1152],[2,1160],[1,1174],[0,1186]]],
     ["521","wk","S",0,[[14,1126],[13,1131],[12,1138],[11,1150],[10,1168],[9,1187],[8,1191],[7,1200],[6,1205],[5,1210],[4,1218]]],
-    ["523","wk","S",0,[[14,1260],[13,1265],[12,1272],[11,1284],[10,1302],[9,1321],[8,1325],[7,1334],[6,1339],[5,1344],[4,1352]]]
+    ["523","wk","S",0,[[14,1200],[13,1205],[12,1212],[11,1224],[10,1242],[9,1261],[8,1265],[7,1274],[6,1279],[5,1284],[4,1292]]],
+    ["525","wk","S",0,[[14,1260],[13,1265],[12,1272],[11,1284],[10,1302],[9,1321],[8,1325],[7,1334],[6,1339],[5,1344],[4,1352]]]
   ];
 
   // service code active on each weekday, JS getDay() order: Sun..Sat
-  var SERVICE_BY_DAY = [["su"],["wk"],["wk"],["wk"],["wk","tf"],["wk","tf"],["sa"]];
+  var SERVICE_BY_DAY = [["su"],["wk"],["wk"],["wk"],["wk"],["wk"],["sa"]];
 
   // holiday overrides: 1 = service added, 2 = service removed
-  var SERVICE_EXCEPTIONS = {"20260907":{"wk":2},"20261126":{"wk":2,"tf":2},"20261127":{"wk":2,"sa":1,"tf":2},"20261225":{"wk":2,"tf":2},"20270101":{"wk":2,"tf":2},"20270118":{"wk":2,"sa":1}};
+  var SERVICE_EXCEPTIONS = {"20261126":{"wk":2},"20261127":{"sa":1,"wk":2},"20261225":{"wk":2},"20270101":{"wk":2},"20270118":{"sa":1,"wk":2},"20270531":{"wk":2}};
 
   function toMin(hhmm){
     var p = hhmm.split(":");
@@ -1182,25 +1190,74 @@
       var fromPos = order.indexOf(state.fromIdx);
       var toPos = order.indexOf(state.toIdx);
       var stopCount = 0;
+      var served = [];
       for(var p = fromPos+1; p < toPos; p++){
         var s = train.stops[order[p]];
-        if(s && s.stops) stopCount++;
+        if(s && s.stops){ stopCount++; served.push({ idx: order[p], time: s.time }); }
       }
       list.push({
         id: train.id,
         depMin: dep.time,
         arrMin: arr.time,
         express: train.express,
-        stopCount: stopCount
+        stopCount: stopCount,
+        served: served
       });
     });
     list.sort(function(a,b){ return a.depMin - b.depMin; });
     return list;
   }
 
+  // Preview aid: add ?time=15:50 to the URL to see the screen at that time today.
+  var TIME_OVERRIDE = (function(){
+    var m = /[?&]time=(\d{1,2}):?(\d{2})/.exec(location.search);
+    return m ? parseInt(m[1],10)*60 + parseInt(m[2],10) : null;
+  })();
   function nowMinutes(){
+    if(TIME_OVERRIDE !== null) return TIME_OVERRIDE;
     var d = new Date();
     return d.getHours()*60 + d.getMinutes();
+  }
+
+  // The selected train stays selected until 10 minutes after its scheduled arrival.
+  var MY_TRAIN_BUFFER_MIN = 10;
+  var MINI_TRAIN_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAMCAYAAAB1Lg0yAAABUUlEQVR4XmO0URL5z0BDcOTeG0ZsxrOABCcvWUSy1era+gw3r15E0QcSQwduhvpgj6E7gIlkG/EAkENsHAPhNIi96/xFhm8CSgzoIQv2MTaX4gLnPJ3BUuegCoy274UrRQ8BEABZfmT/ejBto8TwH+ZzRpBLQK4iFYAcALIURoMAyGJYFODyjJuhPjjYwT4mFcB97enMIJX2jeHFekuIEWozCIYUyJOgeCfJYpiFIMtA4NksLgaJwONwyz6iJTZkANMDM4OgxTCFIIBsIQggxy8hAHIgKGTAZjQxQOL43g8OQvqoCpQ4fkB8LCEhxXDu3ClGKSkZcJ7jEpUBW/Tt9RNIkD57wqiib4FR0PAx/4M7CJt+dDNg5oMAvFQBCYIcAAIvXjwD08h8kOVGRmZgyz/9hWT/OxdP4NQPcjzI4ehmYC0pQZYjuwqdTwhgU4/LDACqoqHkaULMCwAAAABJRU5ErkJggg==";
+
+  // Where the pixel train sits: 0 = origin, 1..n = intermediate stops, n+1 = destination.
+  function scheduledPosition(t, now){
+    if(now >= t.arrMin) return t.served.length + 1;
+    var pos = 0;
+    for(var k = 0; k < t.served.length; k++){
+      if(t.served[k].time <= now) pos = k + 1;
+    }
+    return pos;
+  }
+
+  function renderMyTrainRail(t, now, fromName, toName){
+    var n = t.served.length;
+    var pos = scheduledPosition(t, now);
+    var pts = '<span class="pt from" style="left:0%"></span>';
+    for(var k = 0; k < n; k++){
+      pts += '<span class="pt" style="left:' + ((k+1)/(n+1)*100) + '%"></span>';
+    }
+    pts += '<span class="pt to" style="left:100%"></span>';
+    var spoken;
+    if(pos === 0 && now < t.depMin){
+      var dt = fmtTime(t.depMin);
+      spoken = "Scheduled to leave " + fromName + " at " + dt.time + " " + dt.ap + ".";
+    } else if(pos === 0){
+      spoken = "Scheduled to have left " + fromName + ".";
+    } else if(pos === n + 1){
+      spoken = "Scheduled to have arrived at " + toName + ".";
+    } else {
+      spoken = "Scheduled to be at " + STATIONS[t.served[pos-1].idx].name + ".";
+    }
+    // The rail always runs origin (left) to destination (right), so the train always faces right.
+    return '<div class="my-rail" role="img" aria-label="' + spoken + '">' +
+        '<span class="line"></span>' + pts +
+        '<img class="train" alt="" src="' + MINI_TRAIN_SRC + '" style="left:' + (pos/(n+1)*100) + '%">' +
+      '</div>' +
+      '<div class="my-rail-label" aria-hidden="true">Scheduled position</div>';
   }
 
   var FILTER_LABELS = { all: "All", express: "Express", local: "Local" };
@@ -1241,6 +1298,43 @@
       return;
     }
 
+    var ticketLink = getTicketLink();
+
+    function rowHtml(t, isMine){
+      var d = fmtTime(t.depMin);
+      var a = fmtTime(t.arrMin);
+      var sText = t.stopCount === 0 ? "Nonstop" : (t.stopCount + (t.stopCount === 1 ? " stop" : " stops"));
+      var sTextFull = t.stopCount === 0 ? "Nonstop" : (sText + " from " + fromName + " to " + toName);
+      // The selected train's row is always expanded.
+      var rowIsExpanded = isMine || t.id === state.expandedTripId;
+      var rowClass = "dep-row" + (isMine ? " is-my-train" : "") + (rowIsExpanded ? " is-expanded" : "");
+      var rail = isMine
+        ? renderMyTrainRail(t, now, fromName, toName)
+        : '<div class="stop-rail-mini"><span class="cap from"></span><span class="seg">' + renderStopRail(t.stopCount) + '</span><span class="cap to"></span></div>';
+
+      return '<div class="' + rowClass + '" data-trip-id="' + t.id + '"' + (isMine ? ' data-mine="1"' : '') + '>' +
+        '<div class="dep-row-top">' +
+          '<div class="dep-time-col"><div class="t">' + d.time + (isMine ? ICON_STAR_BADGE : '') + '</div><div class="ap">' + d.ap + '</div></div>' +
+          '<div class="dep-mid">' +
+            '<div class="stops-text">' + (rowIsExpanded ? sTextFull : sText) + '</div>' +
+            (rowIsExpanded ? '' : '<div class="dots-row"><span class="end"></span><span class="track"></span><span class="end last"></span></div>') +
+          '</div>' +
+          '<div class="dep-arrive-col"><div><div class="t">' + a.time + '</div><div class="k">' + a.ap + '</div></div>' + ICON_CHEVRON + '</div>' +
+        '</div>' +
+        (rowIsExpanded ?
+          '<div class="dep-expand">' +
+            '<div class="dep-stop-detail">' + rail + '</div>' +
+            '<div class="dep-actions">' +
+              '<a class="expand-action buy-tickets-link" href="' + ticketLink + '" target="_blank" rel="noopener noreferrer">' + ICON_TICKET + 'Buy Tickets</a>' +
+              '<button class="expand-action select-my-train-btn' + (isMine ? " is-selected" : "") + '" data-trip-id="' + t.id + '" type="button">' +
+                (isMine ? ICON_STAR_FILLED + 'Train Selected' : ICON_STAR_OUTLINE + 'Select My Train') +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        : '') +
+      '</div>';
+    }
+
     var allTrips = getTrainsForTrip();
     var selectedTrip = null;
     if(state.selectedTripId){
@@ -1255,12 +1349,24 @@
     if(state.filter === "local") trips = trips.filter(function(t){ return !t.express; });
 
     var now = nowMinutes();
-    var upcoming = trips.filter(function(t){ return t.depMin >= now; });
+
+    // Clear the selection 10 minutes after the train's scheduled arrival.
+    if(selectedTrip && now >= selectedTrip.arrMin + MY_TRAIN_BUFFER_MIN){
+      selectedTrip = null;
+      state.selectedTripId = null;
+    }
+
+    // The selected train is shown in its own fixed row, so it's left out of the list.
+    var upcoming = trips.filter(function(t){
+      return t.depMin >= now && !(selectedTrip && t.id === selectedTrip.id);
+    });
 
     var html = "";
 
-    var heroTrip = selectedTrip || upcoming[0];
-    var isMyTrainMode = !!selectedTrip;
+    // Hero: the selected train until it departs (D5), then the next departure.
+    var myTrainInHero = !!(selectedTrip && selectedTrip.depMin >= now);
+    var heroTrip = myTrainInHero ? selectedTrip : trips.filter(function(t){ return t.depMin >= now; })[0];
+    var isMyTrainMode = myTrainInHero;
 
     if(!heroTrip){
       var nxt = getFirstTrainNextServiceDay();
@@ -1289,7 +1395,8 @@
           '<p>' + fromName + ' → ' + toName + ' service has wrapped up for today.</p>' +
           '<span class="next-tomorrow">' + nextLabel + '</span></div>';
       }
-      html += '<div class="list-head"><h2>Today’s Departures</h2>' + buildFilterDropdown() + '</div>';
+      html += '<div class="list-head"><h2>Departures</h2>' + buildFilterDropdown() + '</div>';
+      if(selectedTrip) html += rowHtml(selectedTrip, true);
     } else {
       var mins = heroTrip.depMin - now;
       var dep = fmtTime(heroTrip.depMin);
@@ -1312,43 +1419,10 @@
         '</div>' +
       '</div>';
 
-      html += '<div class="list-head"><h2>Today’s Departures</h2>' + buildFilterDropdown() + '</div>';
+      html += '<div class="list-head"><h2>Departures</h2>' + buildFilterDropdown() + '</div>';
 
-      var ticketLink = getTicketLink();
-
-      upcoming.forEach(function(t, i){
-        var d = fmtTime(t.depMin);
-        var a = fmtTime(t.arrMin);
-        var sText = t.stopCount === 0 ? "Nonstop" : (t.stopCount + (t.stopCount === 1 ? " stop" : " stops"));
-        var sTextFull = t.stopCount === 0 ? "Nonstop" : (sText + " from " + fromName + " to " + toName);
-        var rowIsSelected = t.id === state.selectedTripId;
-        var rowIsExpanded = t.id === state.expandedTripId;
-        var rowClass = "dep-row" + (rowIsSelected ? " is-my-train" : "") + (rowIsExpanded ? " is-expanded" : "");
-
-        html += '<div class="' + rowClass + '" data-trip-id="' + t.id + '">' +
-          '<div class="dep-row-top">' +
-            '<div class="dep-time-col"><div class="t">' + d.time + (rowIsSelected ? ICON_STAR_BADGE : '') + '</div><div class="ap">' + d.ap + '</div></div>' +
-            '<div class="dep-mid">' +
-              '<div class="stops-text">' + (rowIsExpanded ? sTextFull : sText) + '</div>' +
-              (rowIsExpanded ? '' : '<div class="dots-row"><span class="end"></span><span class="track"></span><span class="end last"></span></div>') +
-            '</div>' +
-            '<div class="dep-arrive-col"><div><div class="t">' + a.time + '</div><div class="k">' + a.ap + '</div></div>' + ICON_CHEVRON + '</div>' +
-          '</div>' +
-          (rowIsExpanded ?
-            '<div class="dep-expand">' +
-              '<div class="dep-stop-detail">' +
-                '<div class="stop-rail-mini"><span class="cap from"></span><span class="seg">' + renderStopRail(t.stopCount) + '</span><span class="cap to"></span></div>' +
-              '</div>' +
-              '<div class="dep-actions">' +
-                '<a class="expand-action buy-tickets-link" href="' + ticketLink + '" target="_blank" rel="noopener noreferrer">' + ICON_TICKET + 'Buy Tickets</a>' +
-                '<button class="expand-action select-my-train-btn' + (rowIsSelected ? " is-selected" : "") + '" data-trip-id="' + t.id + '" type="button">' +
-                  (rowIsSelected ? ICON_STAR_FILLED + 'Train Selected' : ICON_STAR_OUTLINE + 'Select My Train') +
-                '</button>' +
-              '</div>' +
-            '</div>'
-          : '') +
-        '</div>';
-      });
+      if(selectedTrip) html += rowHtml(selectedTrip, true);
+      upcoming.forEach(function(t){ html += rowHtml(t, false); });
     }
 
     els.resultsSection.innerHTML = html;
@@ -1432,6 +1506,10 @@
     if(selectBtn){
       var btnTripId = selectBtn.getAttribute("data-trip-id");
       state.selectedTripId = (state.selectedTripId === btnTripId) ? null : btnTripId;
+      try{
+        if(state.selectedTripId) localStorage.setItem("mm-my-train", JSON.stringify({ id: state.selectedTripId, day: new Date().toDateString() }));
+        else localStorage.removeItem("mm-my-train");
+      }catch(err){}
       render();
       return;
     }
@@ -1440,12 +1518,18 @@
     if(buyLink) return; // let the link navigate normally, don't toggle the row
 
     var row = e.target.closest(".dep-row");
+    if(row && row.getAttribute("data-mine") === "1") return; // My Train row stays expanded
     if(row){
       var rowTripId = row.getAttribute("data-trip-id");
       state.expandedTripId = (state.expandedTripId === rowTripId) ? null : rowTripId;
       render();
     }
   });
+
+  try{
+    var saved = JSON.parse(localStorage.getItem("mm-my-train") || "null");
+    if(saved && saved.day === new Date().toDateString()) state.selectedTripId = saved.id;
+  }catch(err){}
 
   populateSelects();
   render();
